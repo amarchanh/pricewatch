@@ -217,9 +217,9 @@ footer{{font-size:12px;color:var(--muted);margin-top:18px}}
 </style></head><body><div class="wrap">
 <h1>{logo}PriceWatch</h1>
 <div class="subtitle">Panel de solo lectura · copia publicada el {published}</div>
-<div class="bar"><span>Última comprobación: {html_lib.escape(last)}</span><button type="button" onclick="pwLogout()">Cerrar sesión</button></div>
+<div class="bar"><span>Última comprobación: {html_lib.escape(last)}</span><button type="button" onclick="pwRefresh(this)">Recargar precios ahora</button><button type="button" onclick="pwLogout()">Cerrar sesión</button></div>
 <table><thead><tr><th>Artículo</th><th>Precio actual</th><th>Histórico</th><th>Objetivo</th><th>Estado</th><th>Últ. comprobación</th></tr></thead><tbody>{body}</tbody></table>
-<footer>Para añadir, editar o actualizar artículos usa el panel local y vuelve a ejecutar ./publish.sh.</footer>
+<footer>«Recargar precios ahora» muestra la última copia publicada. Para añadir o actualizar artículos usa el panel local y vuelve a ejecutar ./publish.sh.</footer>
 </div></body></html>"""
 
 

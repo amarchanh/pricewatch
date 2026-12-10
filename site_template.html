@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <title>PriceWatch</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNhM2I1OWUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2M4Zjc3Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0idXJsKCNnKSIvPgogIDxwYXRoIGQ9Ik0zMiA4IDQ3IDIxdjMyYTMgMyAwIDAgMS0zIDNIMjBhMyAzIDAgMCAxLTMtM1YyMVoiIGZpbGw9IiNmZmZkZjkiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjIxIiByPSIzLjQiIGZpbGw9IiM4ZmEwOGEiLz4KICA8cGF0aCBkPSJNMjkgMzFoNnYxMGg2LjVMMzIgNTIgMjIuNSA0MUgyOVoiIGZpbGw9IiNjOTcwN2EiLz4KPC9zdmc+Cg==">
 <style>
@@ -67,12 +67,28 @@ async function openWith(bits) {            // devuelve el HTML del panel o null 
   return dec.decode(await crypto.subtle.decrypt({ name: "AES-CTR", counter, length: 64 }, aesKey, ct));
 }
 
-function show(html) {
+async function show(html) {                 // si aun se esta cargando, document.open() no vacia la pagina: esperar al evento load
+  if (document.readyState !== "complete") await new Promise((r) => window.addEventListener("load", r, { once: true }));
   document.open(); document.write(html); document.close();
 }
 window.pwLogout = function () {
   try { sessionStorage.removeItem(SKEY); } catch (e) {}
   location.reload();
+};
+
+window.pwRefresh = async function (btn) {   // vuelve a bajar el panel publicado (sin cache) y recarga; la sesion se conserva
+  const label = btn ? btn.textContent : "";
+  if (btn) { btn.disabled = true; btn.textContent = "Recargando…"; }
+  try {
+    const r = await fetch(location.href.split("#")[0], { cache: "reload" });
+    if (!r.ok) throw new Error(r.status);
+    location.reload();
+  } catch (e) {
+    if (btn) {
+      btn.textContent = "Sin conexión";
+      setTimeout(() => { btn.textContent = label; btn.disabled = false; }, 2500);
+    }
+  }
 };
 
 document.getElementById("f").addEventListener("submit", async (ev) => {
