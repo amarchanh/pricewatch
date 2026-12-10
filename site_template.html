@@ -42,7 +42,7 @@
 "use strict";
 const P = __PAYLOAD__;
 const enc = new TextEncoder(), dec = new TextDecoder();
-const SKEY = "pw_k";
+const SKEY = "pw_k_pricewatch";
 const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const toB64 = (u8) => btoa(String.fromCharCode.apply(null, u8));
 const nfc = (s) => s.normalize("NFC");
