@@ -1,0 +1,21 @@
+# --- Datos y secretos locales: NUNCA al repositorio ---
+config.json
+state.json
+dashboard.html
+logs/
+*.pid
+backoff.json
+browser_hosts.json
+browser_refresh.json
+last_auto_run.json
+chrome_hosts.json
+.site_key
+
+# --- Plantillas locales con rutas del Mac de Antonio ---
+com.antonio.*.plist
+
+# --- Basura ---
+__pycache__/
+*.pyc
+*.bak
+.DS_Store

@@ -1,0 +1,18 @@
+{
+  "notifications": {
+    "ntfy_topic": "pon-aqui-un-tema-largo-y-aleatorio",
+    "macos_notification": true,
+    "drop_percent": 10
+  },
+  "items": [
+    {
+      "id": "ejemplo",
+      "name": "Casco de ejemplo",
+      "url": "https://www.tienda-de-ejemplo.com/producto.aspx",
+      "site": "generic",
+      "target_price": 100.0,
+      "currency": "EUR",
+      "active": true
+    }
+  ]
+}
